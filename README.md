@@ -86,11 +86,11 @@ ende
 
 Ein neuer Demo-Prozess stellt den ursprünglichen Bestand wieder her. Die gleichen Eingaben liegen in demo/eingaben.txt.
 
-Automatisch in PowerShell (die erste Zeile sorgt für korrekte Umlaute und €):
+Automatisch in PowerShell mit UTF-8 für die Java-Ausgabe und PowerShell:
 
 ```powershell
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-Get-Content demo/eingaben.txt | java -jar target/sommerkiosk-1.0.0.jar --demo
+Get-Content demo/eingaben.txt | java '-Dstdout.encoding=UTF-8' -jar target/sommerkiosk-1.0.0.jar --demo
 ```
 
 Linux/macOS:
@@ -127,6 +127,14 @@ GitHub Actions (.github/workflows/build.yml) baut und testet jeden Push und Pull
 - Quellen und KI: docs/Quellen-und-KI.md
 - Projektsteckbrief, Projektdokumentation und Arbeitsplan: docs/01_Projektsteckbrief, docs/02_Projektdokumentation, docs/03_Arbeitsplan jeweils als DOCX/PDF
 
-nachweise/SHA256SUMS.txt enthält die Prüfsummen aller Dateien des Abgabestands. Prüfen unter Linux/macOS: `sha256sum -c nachweise/SHA256SUMS.txt`.
+## Abgabe-ZIP erstellen und prüfen
+
+Im Git-Klon den endgültigen Abgabecommit auschecken und das ZIP daraus erzeugen. Die Git-Optionen erhalten dabei die Zeilenenden des Repositorys auch unter Windows.
+
+```text
+git -c core.autocrlf=false -c core.eol=lf archive --format=zip --prefix=Sommerkiosk/ -o Sommerkiosk.zip HEAD
+```
+
+`nachweise/SHA256SUMS.txt` enthält die Prüfsummen der Dateien im ZIP mit Ausnahme des Manifests selbst. Das ZIP separat entpacken und im entpackten Ordner `Sommerkiosk` prüfen. Unter Linux `sha256sum -c nachweise/SHA256SUMS.txt` verwenden, unter macOS `shasum -a 256 -c nachweise/SHA256SUMS.txt`. Anschließend Build und Demo wie oben ausführen.
 
 Persönliche Daten, lokale Datenbanken und Zugangsdaten nicht committen. Bei release version 25 not supported das von Maven verwendete JDK prüfen. Bei Downloadfehlern Ursache prüfen; TLS-Prüfungen nicht deaktivieren. Bei unklarem Kaufabschluss zuerst den Auszug prüfen, nicht blind erneut buchen.
