@@ -34,11 +34,3 @@ Hinweise aus diesem Lauf: JAVA_HOME war nicht gesetzt und musste für die Sitzun
 | refactoring.diff | Vorher-Nachher-Vergleich von Stammdaten.anlegen |
 | demo.txt, paketpruefung.txt | Demo-Ausgabe und Prüfung des Pakets |
 | SHA256SUMS.txt | Prüfsummen aller Dateien des Abgabestands |
-
-Diese Protokolle stammen aus der KI-gestützten Erstellung (siehe Quellen-und-KI.md). Der lokale Lauf vom 26.11.2026 bestätigt die Testzahl und das Demo-Ergebnis auf einem Teamrechner.
-
-## Bis zur Abgabe
-
-1. Generalprobe beider Teammitglieder: Demo, Transaktion und Rollback-Test, Datenmodell, Abrechnung und Main erklären.
-2. Danach PR #1 nach main zusammenführen und den CI-Lauf auf main prüfen.
-3. ZIP aus dem Abgabecommit erstellen, entpacken und nach README bauen.
