@@ -1,5 +1,5 @@
 # Sommerkiosk
-
+Test
 Java-Konsolenanwendung für den Kiosk eines zehntägigen Sommerlagers.
 
 Team: Daniel Wiebe und Jonas Kölker  
